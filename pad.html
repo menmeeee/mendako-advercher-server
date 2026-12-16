@@ -1,0 +1,64 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="mendako-version" content="update23"><title>メンダコ スマホコントローラー</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#0d1b2e;color:#fff;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}
+#join{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:20px;text-align:center}
+#code{font-size:40px;letter-spacing:8px;text-align:center;width:min(86vw,320px);padding:10px;border-radius:14px;border:3px solid #c8324a;background:#10243a;color:#ffe98a}
+button{font:inherit;color:#fff;background:#c8324a;border:0;border-radius:14px;padding:12px 20px;font-size:18px;font-weight:700}
+button.s{background:#2a4a7a}button.g{background:#445}
+#pad{display:none;position:fixed;inset:0}
+#st{position:absolute;left:0;right:0;top:6px;text-align:center;font-size:13px;color:#9fd}
+#joy{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:min(42vw,200px);height:min(42vw,200px);border-radius:50%;background:#ffffff1f;border:3px solid #fff5;touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19%;border-radius:50%;background:#ffffffa0}
+#right{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+#go{min-width:150px;min-height:90px;font-size:22px;border-radius:24px;background:#e8404a;display:none}
+#stop{display:none;background:#556}
+.row{display:flex;gap:10px}
+#top{position:absolute;right:8px;top:30px;display:flex;gap:8px}
+#top button{padding:8px 14px;font-size:15px}
+#menu{position:absolute;inset:0;background:#0d1b2ef2;display:none;overflow:auto;padding:14px;touch-action:pan-y}
+#menu h3{margin:14px 0 6px}
+#menu .g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+#menu button{font-size:15px;padding:10px 6px}
+</style></head><body>
+<div id="join"><div style="font-size:26px;font-weight:900">📱 スマホ コントローラー</div>
+<div style="font-size:14px;color:#9fd;line-height:1.6">ゲーム画面の「📱 スマホ操作」を押すと出る<br>6桁のコードを入れてください</div>
+<input id="code" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off"><button id="jb">つなぐ</button><div id="err" style="color:#fc9;min-height:20px"></div></div>
+<div id="pad"><div id="st">つなぎました</div><div id="top"><button class="s" id="mb">☰ メニュー</button><button class="g" id="lb">◀</button><button class="g" id="rb">▶</button></div>
+<div id="joy"><div id="knob"></div></div>
+<div id="right"><button id="go"></button><button id="stop"></button></div>
+<div id="menu"><button class="g" id="mc">✕ とじる</button><h3>🎮 ボタン(ゲーム画面の上・右のボタン)</h3><div class="g2" id="mbtn"></div><h3>🧭 どこへ行く(ワープ)</h3><div class="g2" id="mwarp"></div><h3>🚗 どれに乗る</h3><div class="g2" id="mcar"></div></div></div>
+<script>
+const $=i=>document.getElementById(i);let ws=null,joined=false,lastJoy=0;
+function url(){const sec=location.protocol=='https:';return(sec?'wss://':'ws://')+location.host+'/ws'}
+function connect(code){try{ws=new WebSocket(url())}catch(e){$('err').textContent='つながりません';return}
+ ws.onopen=()=>ws.send(JSON.stringify({t:'pad_join',code}));
+ ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.t=='pad_ok'){joined=true;$('join').style.display='none';$('pad').style.display='block';localStorage.padcode=code;try{navigator.vibrate&&navigator.vibrate(30)}catch(x){}}
+  else if(m.t=='pad_err'){$('err').textContent=m.m;if(joined){joined=false;$('pad').style.display='none';$('join').style.display='flex'}}
+  else if(m.t=='pad_ui')draw(m)};
+ ws.onclose=()=>{if(joined){joined=false;$('pad').style.display='none';$('join').style.display='flex';$('err').textContent='切れました。もう一度つないでください'}}}
+function send(o){if(ws&&ws.readyState==1)ws.send(JSON.stringify(Object.assign({t:'pad_in'},o)))}
+$('jb').onclick=()=>{const c=$('code').value.replace(/\D/g,'');if(c.length!=6)return $('err').textContent='6桁です';$('err').textContent='';connect(c)};
+$('code').value=localStorage.padcode||'';
+/* ジョイスティック */
+const jy=$('joy'),kb=$('knob');let jid=null,cx=0,cy=0;
+function jm(e){const b=jy.getBoundingClientRect(),R=b.width/2,dx=(e.clientX-b.left-R)/R,dy=(e.clientY-b.top-R)/R,l=Math.hypot(dx,dy)||1,k=Math.min(1,l)/l,x=dx*k,y=dy*k;kb.style.transform='translate('+x*R*.6+'px,'+y*R*.6+'px)';const n=Date.now();if(n-lastJoy>50){lastJoy=n;cx=+x.toFixed(2);cy=+y.toFixed(2);send({k:'joy',x:cx,y:cy})}}
+jy.onpointerdown=e=>{jid=e.pointerId;jy.setPointerCapture(jid);jm(e)};jy.onpointermove=e=>{if(e.pointerId==jid)jm(e)};
+const jend=()=>{jid=null;kb.style.transform='';send({k:'joy',x:0,y:0})};jy.onpointerup=jy.onpointercancel=jend;
+setInterval(()=>{if(jid!=null)send({k:'joy',x:cx,y:cy})},300);
+/* ボタン */
+$('go').onclick=()=>{send({k:'go'});try{navigator.vibrate&&navigator.vibrate(20)}catch(x){}};$('stop').onclick=()=>send({k:'stop'});
+let camT=0;function hold(el,d){el.onpointerdown=()=>{send({k:'cam',d});camT=setInterval(()=>send({k:'cam',d}),90)};el.onpointerup=el.onpointerleave=el.onpointercancel=()=>clearInterval(camT)}
+hold($('lb'),-1);hold($('rb'),1);
+$('mb').onclick=()=>$('menu').style.display='block';$('mc').onclick=()=>$('menu').style.display='none';
+function fill(id,list,fn){const c=$(id);c.innerHTML='';list.forEach((t,i)=>{const b=document.createElement('button');b.className='s';b.textContent=Array.isArray(t)?t[1]:t;b.onclick=()=>{fn(i,t);$('menu').style.display='none'};c.append(b)})}
+let lastKey='';
+function draw(m){const g=$('go');g.style.display=m.go?'block':'none';g.textContent=m.go||'';const s=$('stop');s.style.display=m.stop?'block':'none';s.textContent=m.stop||'';
+ const key=JSON.stringify([m.btns,m.places,m.cars]);if(key!=lastKey){lastKey=key;fill('mbtn',m.btns||[],i=>send({k:'btn',i}));fill('mwarp',m.places||[],i=>send({k:'warp',i}));fill('mcar',m.cars||[],(i,c)=>send({k:'car',id:c[0]}))}
+ $('st').textContent=m.inroom?'お店・部屋の中':'そとを あるいています'}
+/* 空いているところ(ボタンのない場所)をなぞると視点いどう */
+{const pd=$('pad');let px=null,pid=null;pd.addEventListener('pointerdown',e=>{if(e.target!==pd&&e.target.id!='st')return;pid=e.pointerId;px=e.clientX});
+ pd.addEventListener('pointermove',e=>{if(e.pointerId!==pid||px==null)return;const dx=e.clientX-px;if(Math.abs(dx)>3){send({k:'cam',d:+(dx/40).toFixed(2)});px=e.clientX}});
+ const up=e=>{if(e.pointerId===pid){pid=null;px=null}};pd.addEventListener('pointerup',up);pd.addEventListener('pointercancel',up)}
+addEventListener('pagehide',()=>{try{ws&&ws.send(JSON.stringify({t:'pad_off'}))}catch(e){}});
+</script></body></html>

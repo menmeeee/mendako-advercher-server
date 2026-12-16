@@ -1,0 +1,242 @@
+[
+ {
+  "file": "mendako_menu.mp3",
+  "cover": "cover_mendako_menu.jpg",
+  "title": "メインメニュー ～メンダコの ぼうけん～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w1.mp3",
+  "cover": "cover_mendako_w1.jpg",
+  "title": "そうげん ～そよかぜの おかで～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w2.mp3",
+  "cover": "cover_mendako_w2.jpg",
+  "title": "さばく ～ラクダと まぼろしの オアシス～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w3.mp3",
+  "cover": "cover_mendako_w3.jpg",
+  "title": "うみ ～ゆらゆら ふかい ところ～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w4.mp3",
+  "cover": "cover_mendako_w4.jpg",
+  "title": "こおりの せかい ～ダイヤモンドダスト～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w5.mp3",
+  "cover": "cover_mendako_w5.jpg",
+  "title": "どうくつ ～しずくの ひびく ほらあな～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w6.mp3",
+  "cover": "cover_mendako_w6.jpg",
+  "title": "かざん ～ねっけつ マグマロード～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w7.mp3",
+  "cover": "cover_mendako_w7.jpg",
+  "title": "そら ～くもの うえの さんぽ～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w8.mp3",
+  "cover": "cover_mendako_w8.jpg",
+  "title": "よるの まち ～ほしぞらと つき～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w9.mp3",
+  "cover": "cover_mendako_w9.jpg",
+  "title": "おしろ ～メンダコ おうこくの ひろま～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w10.mp3",
+  "cover": "cover_mendako_w10.jpg",
+  "title": "はなばたけ ～ちょうちょと ボサノバ～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w11.mp3",
+  "cover": "cover_mendako_w11.jpg",
+  "title": "いせき ～ねむる こだいの ひみつ～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "mendako_w12.mp3",
+  "cover": "cover_mendako_w12.jpg",
+  "title": "うちゅう ～ほしの うみを およぐ～",
+  "s": -2,
+  "t": -2,
+  "g": "game"
+ },
+ {
+  "file": "town_0_0.mp3",
+  "cover": "cover_town_0_0.jpg",
+  "title": "はるのあさ ～さくらの みち～",
+  "s": 0,
+  "t": 0,
+  "g": "town"
+ },
+ {
+  "file": "town_0_1.mp3",
+  "cover": "cover_town_0_1.jpg",
+  "title": "はるのひる ～ぽかぽか ひろば～",
+  "s": 0,
+  "t": 1,
+  "g": "town"
+ },
+ {
+  "file": "town_0_2.mp3",
+  "cover": "cover_town_0_2.jpg",
+  "title": "はるのゆうがた ～かえりみち～",
+  "s": 0,
+  "t": 2,
+  "g": "town"
+ },
+ {
+  "file": "town_0_3.mp3",
+  "cover": "cover_town_0_3.jpg",
+  "title": "はるのよる ～よざくら～",
+  "s": 0,
+  "t": 3,
+  "g": "town"
+ },
+ {
+  "file": "town_1_0.mp3",
+  "cover": "cover_town_1_0.jpg",
+  "title": "なつのあさ ～ラジオたいそう～",
+  "s": 1,
+  "t": 0,
+  "g": "town"
+ },
+ {
+  "file": "town_1_1.mp3",
+  "cover": "cover_town_1_1.jpg",
+  "title": "なつのひる ～うみと にゅうどうぐも～",
+  "s": 1,
+  "t": 1,
+  "g": "town"
+ },
+ {
+  "file": "town_1_2.mp3",
+  "cover": "cover_town_1_2.jpg",
+  "title": "なつのゆうがた ～ひぐらしの みち～",
+  "s": 1,
+  "t": 2,
+  "g": "town"
+ },
+ {
+  "file": "town_1_3.mp3",
+  "cover": "cover_town_1_3.jpg",
+  "title": "なつのよる ～なつまつり～",
+  "s": 1,
+  "t": 3,
+  "g": "town"
+ },
+ {
+  "file": "town_2_0.mp3",
+  "cover": "cover_town_2_0.jpg",
+  "title": "あきのあさ ～こうよう さんぽ～",
+  "s": 2,
+  "t": 0,
+  "g": "town"
+ },
+ {
+  "file": "town_2_1.mp3",
+  "cover": "cover_town_2_1.jpg",
+  "title": "あきのひる ～おちばの こうえん～",
+  "s": 2,
+  "t": 1,
+  "g": "town"
+ },
+ {
+  "file": "town_2_2.mp3",
+  "cover": "cover_town_2_2.jpg",
+  "title": "あきのゆうがた ～あかとんぼの みち～",
+  "s": 2,
+  "t": 2,
+  "g": "town"
+ },
+ {
+  "file": "town_2_3.mp3",
+  "cover": "cover_town_2_3.jpg",
+  "title": "あきのよる ～むしの こえ～",
+  "s": 2,
+  "t": 3,
+  "g": "town"
+ },
+ {
+  "file": "town_3_0.mp3",
+  "cover": "cover_town_3_0.jpg",
+  "title": "ふゆのあさ ～しもばしら～",
+  "s": 3,
+  "t": 0,
+  "g": "town"
+ },
+ {
+  "file": "town_3_1.mp3",
+  "cover": "cover_town_3_1.jpg",
+  "title": "ふゆのひる ～ゆきあそび～",
+  "s": 3,
+  "t": 1,
+  "g": "town"
+ },
+ {
+  "file": "town_3_2.mp3",
+  "cover": "cover_town_3_2.jpg",
+  "title": "ふゆのゆうがた ～イルミネーション～",
+  "s": 3,
+  "t": 2,
+  "g": "town"
+ },
+ {
+  "file": "town_3_3.mp3",
+  "cover": "cover_town_3_3.jpg",
+  "title": "ふゆのよる ～ゆきの クリスマス～",
+  "s": 3,
+  "t": 3,
+  "g": "town"
+ },
+ {
+  "file": "mt_theme.mp3",
+  "cover": "cover_mt_theme.jpg",
+  "title": "めんチューブ ラウンジ",
+  "s": -1,
+  "t": -1,
+  "g": "town"
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "mode": "fixed",
+ "game": 24680,
+ "inner": 24681,
+ "ws": 24682,
+ "admin": 24683,
+ "note": "mode: fixed=この番号 / auto=使われていない番号を自動で探す。環境変数(MENDAKO_PORT など)が あれば そちらが 優先"
+}

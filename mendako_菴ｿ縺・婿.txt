@@ -1,0 +1,49 @@
+【セットアップ (1回だけ)】
+  1. このフォルダの中身 (mendako.py, mendako.bat, mendako_install.bat) を、
+     メンダコの server.py / admin_tool.py があるフォルダにコピーする。
+     (別の場所に置く場合は、初回起動で作られる mendako.json の "project" にそのフォルダを書く)
+  2. mendako_install.bat をダブルクリック (このフォルダをPATHに登録)。
+  3. 新しいコマンドプロンプトを開いて  mendako  と入力。以降はどのフォルダからでも使えます。
+  ※ Python 3 が必要。ライブラリのインストールは不要 (トレイ表示だけ pystray と pillow)。
+
+【入れ直したいとき】
+  「すでに登録済みです」と出るのは、PATHにもう登録できているという意味で、エラーではありません。
+  やり直すには mendako_uninstall.bat → mendako_install.bat の順にダブルクリックし、新しいコマンドプロンプトを開く。
+  (mendako.py を新しい版に上書きするだけなら、再登録は不要です)
+
+【コマンド】
+  mendako server        サーバーの起動 ⇔ 停止 (動いていれば止め、止まっていれば起動)
+                        mendako server start / stop / restart / status も使えます
+  mendako log           サーバーのログを見る (Ctrl+Cで終了)。mendako log --once で最新100行だけ
+  mendako admin         ADMIN TOOL (admin_tool.py) を開く
+  mendako open          スマホ用QRコードをCMDに表示 (同じWi-Fi)。
+                        mendako open ts = Tailscale版 / mendako open github = GitHub版
+  mendako color         サーバー状況バーを表示。mendako color -w で自動更新
+  mendako tray          タスクトレイに状況アイコンを出す (出なかったときは原因が画面に表示されます)
+                        mendako tray stop = 終了 / mendako tray debug = エラーを前面で確認
+                        mendako tray autostart on|off = Windows起動時に自動表示
+
+【色の意味】
+  赤 = 接続できない / 黄 = 誰もいないが入れる / 緑 = 人がいて通信が安定
+  虹 = 通信が安定していて、誰かがゲーム(ステージ)をプレイ中 (トレイでは虹色がくるくる回ります)
+
+【トレイ(隠れインジケーター)】
+  初回は pystray と pillow をインストールするか聞かれます (Y)。
+  アイコンは、タスクバー右下の ^ 「隠れているインジケーター」の中に出ます。ドラッグすると常時表示にできます。
+  アイコンをクリックすると ADMIN TOOL が開きます。右クリックで、サーバー開始/停止・ログ・状況・QRなど。
+  マウスを乗せると、状況の文章 (「1人がいて、通信は安定しています…」) が出ます。
+
+【アイコンが出ないとき】
+  1. 新しい mendako.py に差し替えたか確認 (古い版は、最初に mendako tray を実行すると保存フォルダが無くて止まる不具合がありました)
+  2. mendako tray を実行 → 出なければ、原因が画面に出ます
+  3. mendako tray debug で、エラーを前面のウィンドウで確認できます (.mendako\tray.log にも記録)
+
+【人数などの表示について】
+  ・ゲーム配信(8000)と通信(8765)の応答時間は、そのまま測ります。
+  ・接続数は、サーバーの状況API(JSON)があればそこから、無ければ通信ポートの接続数(netstat)で数えます。
+  ・「ログイン中」「プレイ中」「部屋」を出す・虹色にするには、サーバーの状況APIが必要です。
+    /api/status などを自動で探します。見つからないときは mendako.json の "status_url" にパスを書いてください。
+    返すJSONの例: {"connected":1,"logged_in":1,"playing":0,"rooms":0,"uptime":540,"discord":true}
+
+【mendako.json (初回起動で自動作成)】
+  project / server_cmd / admin_cmd / host / game_port(8000) / ws_port(8765) / status_url / admin_api / url_ts / url_github
